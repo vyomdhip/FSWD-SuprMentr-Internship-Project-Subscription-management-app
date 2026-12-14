@@ -121,10 +121,10 @@
   --radius-full: 9999px;
 
   /* Layout */
-  --sidebar-width: 260px;
+  --sidebar-width: clamp(232px, 16vw, 280px);
   --sidebar-collapsed: 72px;
   --navbar-height: 64px;
-  --max-content-width: 1200px;
+  --max-content-width: 1280px;
 
   /*Transitions */
   --transition-fast: 150ms ease;
@@ -173,10 +173,12 @@
 
 /*Base Styles*/
 html {
-  font-size: 16px;
+  font-size: clamp(15px, 0.25vw + 12.5px, 19px);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -188,10 +190,18 @@ body {
   background-color: var(--bg-primary);
   transition: background-color var(--transition-base), color var(--transition-base);
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
 }
 
 a {
@@ -338,4 +348,26 @@ textarea::placeholder {
 ::selection {
   background: var(--primary-light);
   color: var(--text-primary);
+}
+
+/* Global Responsive Scaling Overrides */
+@media (min-width: 1600px) {
+  :root {
+    --max-content-width: 1440px;
+  }
+}
+
+@media (min-width: 2100px) {
+  :root {
+    --max-content-width: 1680px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Prevent mobile browsers (e.g. iOS Safari) from auto-zooming focused inputs */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, var(--font-size-base));
+  }
 }
