@@ -48,7 +48,18 @@ const DashboardLayout = () => {
               <rect x="1" y="4" width="22" height="16" rx="3" /><line x1="1" y1="10" x2="23" y2="10" />
             </svg>
           </div>
-          {!sidebarCollapsed && <span className="sidebar-title gradient-text">SubTrackr</span>}
+          <span className="sidebar-title gradient-text">SubTrackr</span>
+          {mobileOpen && (
+            <button
+              className="mobile-close-btn btn-icon"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close navigation menu"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ width: 18, height: 18 }}>
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          )}
         </div>
 
         <nav className="sidebar-nav">
@@ -61,7 +72,7 @@ const DashboardLayout = () => {
               onClick={() => setMobileOpen(false)}
             >
               <span className="nav-icon">{item.icon}</span>
-              {!sidebarCollapsed && <span className="nav-label">{item.label}</span>}
+              <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}
 
@@ -78,41 +89,37 @@ const DashboardLayout = () => {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
               </span>
-              {!sidebarCollapsed && <span className="nav-label">Admin Panel</span>}
+              <span className="nav-label">Admin Panel</span>
             </NavLink>
           )}
         </nav>
 
         <div className="sidebar-footer">
-          {!sidebarCollapsed && (
-            <div className="support-email-link">
-              <span className="support-label">Support:</span>
-              <span className="support-address">substrackr@gmail.com</span>
+          <div className="support-email-link">
+            <span className="support-label">Support:</span>
+            <span className="support-address">substrackr@gmail.com</span>
+          </div>
+          <div className="sidebar-legal-block">
+            <span className="support-label">Legal:</span>
+            <div className="sidebar-legal-links">
+              <Link
+                to="/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sidebar-legal-link"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/terms-conditions"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sidebar-legal-link"
+              >
+                Terms & Conditions
+              </Link>
             </div>
-          )}
-          {!sidebarCollapsed && (
-            <div className="sidebar-legal-block">
-              <span className="support-label">Legal:</span>
-              <div className="sidebar-legal-links">
-                <Link
-                  to="/privacy-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sidebar-legal-link"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  to="/terms-conditions"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sidebar-legal-link"
-                >
-                  Terms & Conditions
-                </Link>
-              </div>
-            </div>
-          )}
+          </div>
           <button
             className="sidebar-toggle btn-ghost"
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -159,7 +166,7 @@ const DashboardLayout = () => {
                 <span className="user-name">{user?.name || 'User'}</span>
                 <span className="user-email">{user?.email || ''}</span>
               </div>
-              <button className="btn btn-ghost btn-sm" onClick={handleLogout}>Logout</button>
+              <button className="btn btn-ghost btn-sm navbar-logout-btn" onClick={handleLogout}>Logout</button>
             </div>
           </div>
         </header>
