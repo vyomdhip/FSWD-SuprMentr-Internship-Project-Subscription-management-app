@@ -99,7 +99,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1.5px solid var(--border);
@@ -125,6 +125,7 @@
   border-color: var(--app-color);
   background: color-mix(in srgb, var(--app-color) 12%, var(--bg-surface));
   box-shadow: 0 0 0 1px var(--app-color);
+  padding-right: 30px;
 }
 .default-app-plan-btn.selected::after {
   content: '✓';
@@ -150,6 +151,7 @@
 }
 .default-app-plan-btn .plan-name {
   font-weight: var(--font-weight-medium);
+  text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -188,18 +190,23 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  width: 100%;
+  max-width: 100%;
 }
 .default-app-confirm .confirm-title {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: #fff;
+  overflow-wrap: anywhere;
 }
 .default-app-confirm .confirm-detail {
   font-size: var(--font-size-xs);
   color: rgba(255, 255, 255, 0.7);
+  overflow-wrap: anywhere;
 }
 .default-app-confirm .confirm-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
   justify-content: center;
   margin-top: var(--space-xs);
@@ -224,4 +231,11 @@
 @keyframes slideUpFade {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .default-app-card {
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+  }
 }
