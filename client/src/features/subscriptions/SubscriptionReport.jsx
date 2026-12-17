@@ -28,19 +28,26 @@ const SubscriptionReport = ({ subscriptions, currency, innerRef }) => {
 
   return (
     <div
-      ref={innerRef}
+      aria-hidden="true"
       style={{
-        position: 'absolute',
+        position: 'fixed',
         left: '-9999px',
         top: 0,
-        width: '800px',
-        background: '#ffffff',
-        color: '#1a1a2e',
-        fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif",
-        padding: '48px 40px',
-        boxSizing: 'border-box',
+        pointerEvents: 'none',
+        zIndex: -1,
       }}
     >
+      <div
+        ref={innerRef}
+        style={{
+          width: '800px',
+          background: '#ffffff',
+          color: '#1a1a2e',
+          fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif",
+          padding: '48px 40px',
+          boxSizing: 'border-box',
+        }}
+      >
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px', borderBottom: '3px solid #7C6AF0', paddingBottom: '20px' }}>
         <div>
@@ -139,6 +146,7 @@ const SubscriptionReport = ({ subscriptions, currency, innerRef }) => {
       <div style={{ marginTop: '32px', paddingTop: '16px', borderTop: '1px solid #e5e7eb', display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#9ca3af' }}>
         <span>SubTrackr · Subscription Management App</span>
         <span>Page 1 of 1</span>
+      </div>
       </div>
     </div>
   );
