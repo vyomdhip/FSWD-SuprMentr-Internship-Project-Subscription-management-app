@@ -68,10 +68,11 @@
 }
 
 .admin-stat-value {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   margin-bottom: var(--space-2xs);
+  overflow-wrap: anywhere;
   background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -116,6 +117,7 @@
 /* Table */
 .admin-table-wrapper {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-table {
@@ -220,13 +222,21 @@
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .admin-stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
+  .admin-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .admin-title {
+    font-size: var(--font-size-xl);
+  }
+
   .admin-stats-grid {
     grid-template-columns: 1fr;
   }
@@ -436,7 +446,9 @@
   color: var(--text-muted);
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-xs);
+  overflow-wrap: anywhere;
 }
 
 /* Responsive */
