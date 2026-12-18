@@ -1,5 +1,5 @@
 
-.settings-page { padding: var(--space-lg); max-width: 900px; }
+.settings-page { padding: 0; max-width: 900px; }
 .settings-header { margin-bottom: var(--space-xl); }
 .settings-header h1 { letter-spacing: var(--letter-spacing-tight); }
 .settings-grid { display: flex; flex-direction: column; gap: var(--space-lg); }
@@ -15,6 +15,7 @@
   margin-bottom: var(--space-lg); padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--border-light);
 }
+.settings-section-header > div { min-width: 0; }
 .settings-section-icon {
   width: 42px; height: 42px; border-radius: var(--radius-md); background: var(--primary-light);
   display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
@@ -28,7 +29,7 @@
 
 /* Options (toggle rows)*/
 .settings-option { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding: var(--space-md) 0; }
-.settings-option-info { display: flex; flex-direction: column; gap: 2px; }
+.settings-option-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 
 /* Theme Switch — Animated */
 .theme-switch {
@@ -67,10 +68,18 @@
 
 /* Responsive*/
 @media (max-width: 640px) {
-  .settings-page { padding: var(--space-md); }
+  .settings-header { margin-bottom: var(--space-lg); }
   .settings-section { padding: var(--space-lg); }
   .settings-option { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
   .theme-switch { align-self: stretch; justify-content: center; }
+  .theme-switch-option { flex: 1; text-align: center; }
   .settings-form-actions { justify-content: stretch; }
   .settings-form-actions .btn { width: 100%; }
+  .delete-confirm { align-items: stretch; width: 100%; }
+  .delete-confirm .flex { flex-wrap: wrap; }
+  .delete-confirm .btn { flex: 1; }
+}
+
+@media (max-width: 480px) {
+  .settings-section { padding: var(--space-md); }
 }
