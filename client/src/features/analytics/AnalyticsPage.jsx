@@ -156,7 +156,7 @@ const AnalyticsPage = () => {
           ) : (
             <ResponsiveContainer width="100%" height={280}>
               <PieChart>
-                <Pie data={data.categoryDistribution} cx="50%" cy="50%" innerRadius={65} outerRadius={100} paddingAngle={3} dataKey="value" strokeWidth={0}>
+                <Pie data={data.categoryDistribution} cx="50%" cy="50%" innerRadius="48%" outerRadius="78%" paddingAngle={3} dataKey="value" strokeWidth={0}>
                   {data.categoryDistribution.map((entry, i) => (
                     <Cell key={i} fill={entry.color || CHART_COLORS[i % CHART_COLORS.length]} />
                   ))}
