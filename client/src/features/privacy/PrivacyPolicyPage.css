@@ -2,6 +2,7 @@
 
 .privacy-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--space-2xl) var(--space-lg);
   background: var(--bg-primary);
   position: relative;
@@ -55,7 +56,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 800px;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  max-width: clamp(800px, 55vw, 960px);
   margin: 0 auto var(--space-xl);
   position: relative;
   z-index: 1;
@@ -86,7 +89,7 @@
 
 /* Main content container */
 .privacy-container {
-  max-width: 800px;
+  max-width: clamp(800px, 55vw, 960px);
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -140,7 +143,13 @@
   box-shadow: var(--shadow-card);
   padding: var(--space-xl);
   margin-bottom: var(--space-lg);
+  overflow-wrap: break-word;
   transition: box-shadow var(--transition-base) var(--ease-out-expo);
+}
+
+.privacy-card a,
+.privacy-card code {
+  overflow-wrap: anywhere;
 }
 
 .privacy-card:hover {
@@ -272,6 +281,7 @@
   gap: var(--space-sm);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
   transition: all var(--transition-fast);
 }
 
@@ -294,6 +304,7 @@
   margin-top: var(--space-2xl);
   padding-top: var(--space-xl);
   border-top: 1px solid var(--border);
+  overflow-wrap: break-word;
 }
 
 .privacy-footer p {
