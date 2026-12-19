@@ -2,6 +2,7 @@
 
 .terms-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--space-2xl) var(--space-lg);
   background: var(--bg-primary);
   position: relative;
@@ -55,7 +56,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 800px;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  max-width: clamp(800px, 55vw, 960px);
   margin: 0 auto var(--space-xl);
   position: relative;
   z-index: 1;
@@ -86,7 +89,7 @@
 
 /* Main content container */
 .terms-container {
-  max-width: 800px;
+  max-width: clamp(800px, 55vw, 960px);
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -141,7 +144,12 @@
   padding: var(--space-xl);
   margin-bottom: var(--space-lg);
   scroll-margin-top: calc(var(--space-xl) + 12px);
+  overflow-wrap: break-word;
   transition: border-color var(--transition-base), box-shadow var(--transition-base) var(--ease-out-expo);
+}
+
+.terms-card code {
+  overflow-wrap: anywhere;
 }
 
 .terms-card:hover {
@@ -233,6 +241,7 @@
   font-weight: var(--font-weight-medium);
   text-decoration: underline;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
   transition: color var(--transition-fast);
 }
 
@@ -304,6 +313,7 @@
   gap: var(--space-sm);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
   transition: all var(--transition-fast);
 }
 
@@ -327,6 +337,7 @@
   margin-top: var(--space-2xl);
   padding-top: var(--space-xl);
   border-top: 1px solid var(--border);
+  overflow-wrap: break-word;
 }
 
 .terms-footer p {
@@ -391,8 +402,8 @@
 /* Floating Back to Top button */
 .terms-scroll-top-btn {
   position: fixed;
-  bottom: var(--space-xl);
-  right: var(--space-xl);
+  bottom: calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+  right: calc(var(--space-xl) + env(safe-area-inset-right, 0px));
   width: 44px;
   height: 44px;
   border-radius: var(--radius-full);
@@ -427,8 +438,8 @@
 
 @media (max-width: 640px) {
   .terms-scroll-top-btn {
-    bottom: var(--space-lg);
-    right: var(--space-lg);
+    bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+    right: calc(var(--space-lg) + env(safe-area-inset-right, 0px));
     width: 40px;
     height: 40px;
   }
