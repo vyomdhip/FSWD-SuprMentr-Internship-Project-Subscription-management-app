@@ -2,13 +2,14 @@
 
 .maintenance-page {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--space-lg);
   background: var(--bg-primary);
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* Animated background orbs */
@@ -65,8 +66,10 @@
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-xl);
   padding: var(--space-3xl) var(--space-2xl);
-  max-width: 520px;
+  max-width: clamp(520px, 34vw, 600px);
   width: 100%;
+  margin: auto 0;
+  overflow-wrap: break-word;
   text-align: center;
   animation: fadeInUp 600ms var(--ease-out-expo) forwards;
 }
@@ -143,14 +146,17 @@
   color: var(--text-secondary);
   line-height: var(--line-height);
   margin-bottom: var(--space-xl);
+  overflow-wrap: anywhere;
 }
 
 /* Retry button */
 .maintenance-retry-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-sm);
   padding: 12px 28px;
+  max-width: 100%;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   color: #FFFFFF;
@@ -189,6 +195,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: var(--space-sm);
   font-size: var(--font-size-xs);
   color: var(--text-muted);
@@ -239,20 +246,59 @@
   .maintenance-subtitle {
     font-size: var(--font-size-base);
   }
+
+  .maintenance-retry-btn {
+    width: 100%;
+    padding: 12px 20px;
+  }
 }
 
-@media (max-width: 400px) {
+@media (max-height: 680px) {
   .maintenance-page {
     padding: var(--space-md);
   }
 
   .maintenance-card {
-    padding: var(--space-xl) var(--space-md);
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .maintenance-illustration {
+    margin-bottom: var(--space-md);
+  }
+
+  .maintenance-illustration svg {
+    width: 88px;
+    height: 88px;
+  }
+
+  .maintenance-subtitle,
+  .maintenance-divider,
+  .maintenance-message {
+    margin-bottom: var(--space-md);
+  }
+
+  .maintenance-footer {
+    margin-top: var(--space-md);
+  }
+}
+
+@media (max-width: 400px) {
+  .maintenance-page {
+    padding-inline: var(--space-md);
+  }
+
+  .maintenance-card {
+    padding-inline: var(--space-md);
     border-radius: var(--radius-xl);
   }
 
   .maintenance-illustration svg {
     width: 80px;
     height: 80px;
+  }
+
+  .maintenance-retry-btn {
+    white-space: normal;
+    text-align: center;
   }
 }
