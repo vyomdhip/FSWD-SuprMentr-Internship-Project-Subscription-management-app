@@ -136,7 +136,7 @@
 .navbar {
   height: var(--navbar-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
   padding: 0 var(--space-xl); background: var(--bg-glass); backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   position: sticky; top: 0; z-index: 50;
 }
 .navbar-left { display: flex; align-items: center; gap: var(--space-md); min-width: 0; flex: 1; }
