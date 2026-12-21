@@ -137,7 +137,6 @@
 .privacy-card {
   background: var(--bg-glass);
   backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
@@ -244,7 +243,6 @@
 .privacy-toc {
   background: var(--bg-glass);
   backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
