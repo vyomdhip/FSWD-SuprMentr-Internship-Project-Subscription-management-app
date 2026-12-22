@@ -344,7 +344,7 @@ const TermsPage = () => {
             <li><strong>Email</strong>: <a href="mailto:substrackr@gmail.com">substrackr@gmail.com</a></li>
             <li><strong>In-App Support</strong>: Contact information is accessible at all times from the application sidebar.</li>
             <li><strong>Response Window</strong>: We strive to review and respond to legitimate inquiries within 48 to 72 business hours.</li>
-            <li><strong>Subject Line Guidance</strong>: To ensure prompt attention, please format your subject line as <em>&quot;[Terms Inquiry]&quot;</em> or <em>&quot;[Legal Request]&quot;</em>.</li>
+            <li><strong>Subject Line Guidance</strong>: To ensure prompt attention, please format your subject line as <em style={{ whiteSpace: 'nowrap' }}>&quot;[Terms Inquiry]&quot;</em> or <em style={{ whiteSpace: 'nowrap' }}>&quot;[Legal Request]&quot;</em>.</li>
           </ul>
         </section>
 
