@@ -93,6 +93,7 @@
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-tight);
   margin: 0 0 var(--space-sm);
+  text-wrap: balance;
 }
 
 .notfound-message {
