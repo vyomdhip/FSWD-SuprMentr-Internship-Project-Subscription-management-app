@@ -362,7 +362,7 @@ textarea::placeholder {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768.98px) {
   /* Prevent mobile browsers (e.g. iOS Safari) from auto-zooming focused inputs */
   input,
   select,
