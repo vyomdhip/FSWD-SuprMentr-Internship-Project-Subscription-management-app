@@ -114,7 +114,13 @@ const RegisterPage = () => {
             <input id="register-password" type={showPassword ? 'text' : 'password'}
               name="password" placeholder="Min 6 characters" value={formData.password}
               onChange={handleChange} required minLength={6} autoComplete="new-password" />
-            <button type="button" className="password-toggle" onClick={() => setShowPassword(!showPassword)} tabIndex={-1}>
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword(!showPassword)}
+              tabIndex={-1}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
               {showPassword ? <EyeOffIcon /> : <EyeIcon />}
             </button>
           </div>
@@ -136,7 +142,13 @@ const RegisterPage = () => {
             <input id="register-confirm" type={showConfirm ? 'text' : 'password'}
               name="confirmPassword" placeholder="Repeat password" value={formData.confirmPassword}
               onChange={handleChange} required minLength={6} autoComplete="new-password" />
-            <button type="button" className="password-toggle" onClick={() => setShowConfirm(!showConfirm)} tabIndex={-1}>
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowConfirm(!showConfirm)}
+              tabIndex={-1}
+              aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+            >
               {showConfirm ? <EyeOffIcon /> : <EyeIcon />}
             </button>
           </div>
