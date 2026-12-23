@@ -77,8 +77,8 @@
 .support-email-link.is-copied { opacity: 1; }
 .support-label { font-size: 10px; color: var(--text-muted); font-weight: var(--font-weight-semibold); text-transform: uppercase; letter-spacing: 0.5px; }
 .support-email-row {
-  display: inline-flex; align-items: center; justify-content: center;
-  gap: 4px; max-width: 100%; margin-top: 2px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  max-width: 100%; margin-top: 2px;
 }
 .support-address {
   font-size: 11px; color: var(--text-secondary); text-decoration: none;
@@ -87,7 +87,10 @@
 }
 .support-address:hover,
 .support-address:focus-visible { color: var(--primary); text-decoration: underline; }
-.support-copy-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+.support-copy-wrap {
+  position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center;
+}
 .support-copy-btn {
   width: 20px; height: 20px; padding: 3px; border: none; border-radius: var(--radius-sm);
   background: transparent; color: var(--text-muted); cursor: pointer;
