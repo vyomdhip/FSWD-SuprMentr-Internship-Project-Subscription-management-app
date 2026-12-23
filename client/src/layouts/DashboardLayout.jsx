@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation, Link } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 import useThemeStore from '../store/themeStore';
@@ -20,15 +20,61 @@ const pageTitle = {
   '/admin': 'Admin Panel',
 };
 
+const SUPPORT_EMAIL = 'substrackr@gmail.com';
+
 const DashboardLayout = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const copyTimeoutRef = useRef(null);
   const { user, logout, isAdmin } = useAuthStore();
   const { theme, toggleTheme } = useThemeStore();
   const navigate = useNavigate();
   const location = useLocation();
 
   const currentTitle = pageTitle[location.pathname] || 'Dashboard';
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+    };
+  }, []);
+
+  const handleCopySupportEmail = async () => {
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(SUPPORT_EMAIL);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      let textarea;
+      try {
+        textarea = document.createElement('textarea');
+        textarea.value = SUPPORT_EMAIL;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        if (textarea?.parentNode) textarea.parentNode.removeChild(textarea);
+      }
+    }
+
+    if (copied) {
+      setEmailCopied(true);
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => setEmailCopied(false), 2000);
+    }
+  };
 
   const handleLogout = () => {
     logout();
@@ -95,9 +141,42 @@ const DashboardLayout = () => {
         </nav>
 
         <div className="sidebar-footer">
-          <div className="support-email-link">
+          <div className={`support-email-link ${emailCopied ? 'is-copied' : ''}`}>
             <span className="support-label">Support:</span>
-            <span className="support-address">substrackr@gmail.com</span>
+            <div className="support-email-row">
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                className="support-address"
+                title={`Email ${SUPPORT_EMAIL}`}
+              >
+                {SUPPORT_EMAIL}
+              </a>
+              <span className="support-copy-wrap">
+                <button
+                  type="button"
+                  className={`support-copy-btn ${emailCopied ? 'copied' : ''}`}
+                  onClick={handleCopySupportEmail}
+                  aria-label={emailCopied ? 'Support email copied' : 'Copy support email'}
+                  title={emailCopied ? 'Copied!' : 'Copy email'}
+                >
+                  {emailCopied ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  )}
+                </button>
+                {emailCopied && (
+                  <span className="support-copy-tooltip" role="status" aria-live="polite">
+                    Copied!
+                  </span>
+                )}
+              </span>
+            </div>
           </div>
           <div className="sidebar-legal-block">
             <span className="support-label">Legal:</span>
