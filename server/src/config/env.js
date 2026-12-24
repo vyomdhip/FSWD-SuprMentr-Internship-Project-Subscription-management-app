@@ -25,7 +25,7 @@ const required = ['MONGODB_URI', 'JWT_SECRET'];
 for (const key of required) {
   if (!env[key]) {
     console.error(`❌ Missing required environment variable: ${key}`);
-    console.error(`   Please copy .env.example to .env and fill in values.`);
+    console.error(`   Please configure it in your root .env file or deployment environment.`);
     process.exit(1);
   }
 }
