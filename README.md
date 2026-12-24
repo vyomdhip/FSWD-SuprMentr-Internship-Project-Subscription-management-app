@@ -31,9 +31,7 @@ A full-stack application to track subscriptions, automate billing reminders, and
 # Install all dependencies
 npm run install:all
 
-# Copy environment template
-cp .env.example .env
-# Edit .env with your MongoDB Atlas URI and JWT secret
+# Create a .env file in the project root with the variables listed below
 
 # Seed categories
 npm run seed
