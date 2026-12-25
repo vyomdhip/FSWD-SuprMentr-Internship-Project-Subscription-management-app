@@ -4,7 +4,7 @@ import useThemeStore from '../../store/themeStore';
 import useAuthStore from '../../store/authStore';
 import './PrivacyPolicyPage.css';
 
-const EFFECTIVE_DATE = 'October 17, 2026';
+const EFFECTIVE_DATE = 'December 25, 2026';
 
 /* ── Table of Contents data ── */
 const tocItems = [
@@ -176,7 +176,7 @@ const PrivacyPolicyPage = () => {
           <ul>
             <li><strong>Renewal reminders</strong> — sent when a subscription payment is due within 3 days. These include the subscription name, billing cycle, renewal date, and cost.</li>
           </ul>
-          <p>Email sending is handled via the SendGrid API. If the SendGrid API key is not configured on the server, email functionality is disabled entirely and no emails are sent.</p>
+          <p>Email sending is handled via the Brevo API. If <code>BREVO_API_KEY</code> is not configured on the server, email functionality is disabled entirely and no emails are sent.</p>
           <p>We do <strong>not</strong> send marketing, promotional, or newsletter emails. All emails are strictly service-related.</p>
           <p>
             Because these renewal reminders are strictly transactional and directly tied to your active subscriptions, they are sent automatically when email delivery is configured. You can manage or stop reminders for any subscription by editing, pausing, or deleting the subscription from your dashboard, deleting your account via Settings, or contacting support at <a href="mailto:substrackr@gmail.com">substrackr@gmail.com</a>.
@@ -198,12 +198,12 @@ const PrivacyPolicyPage = () => {
             <li>For more information on MongoDB's security and data handling practices, review the <a href="https://www.mongodb.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">MongoDB Privacy Policy</a>.</li>
           </ul>
 
-          <h3>SendGrid (Twilio)</h3>
-          <p>When configured, renewal reminder emails are sent through the SendGrid email delivery service operated by Twilio Inc.</p>
+          <h3>Brevo</h3>
+          <p>When configured, renewal reminder emails are sent through the Brevo email delivery service operated by Brevo SAS.</p>
           <ul>
-            <li>SendGrid receives the recipient email address and email content solely to deliver service-related messages.</li>
-            <li>No additional personal data is shared with SendGrid beyond what is required to transmit the email.</li>
-            <li>For more information on Twilio's privacy practices, review the <a href="https://www.twilio.com/en-us/legal/privacy" target="_blank" rel="noopener noreferrer">Twilio Privacy Statement</a>.</li>
+            <li>Brevo receives the recipient email address and email content solely to deliver service-related messages.</li>
+            <li>No additional personal data is shared with Brevo beyond what is required to transmit the email.</li>
+            <li>For more information on Brevo&apos;s privacy practices, review the <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">Brevo Privacy Policy</a>.</li>
           </ul>
 
           <p>We do <strong>not</strong> use any analytics services, advertising networks, social media trackers, or CDN-based user tracking.</p>
