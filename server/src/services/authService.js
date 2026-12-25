@@ -23,7 +23,7 @@ const register = async ({ name, email, password }) => {
     name,
     email,
     passwordHash,
-    role: email === env.ADMIN_EMAIL ? 'admin' : 'user',
+    role: env.ADMIN_EMAIL && email === env.ADMIN_EMAIL ? 'admin' : 'user',
   });
 
   // Generate token
@@ -50,7 +50,7 @@ const login = async ({ email, password }) => {
   }
 
   // Auto-promote admin email on first login
-  if (user.email === env.ADMIN_EMAIL && user.role !== 'admin') {
+  if (env.ADMIN_EMAIL && user.email === env.ADMIN_EMAIL && user.role !== 'admin') {
     user.role = 'admin';
     await user.save();
   }
