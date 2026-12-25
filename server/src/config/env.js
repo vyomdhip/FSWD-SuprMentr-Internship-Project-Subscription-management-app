@@ -16,8 +16,10 @@ const env = {
   SENDGRID_API_KEY: process.env.SENDGRID_API_KEY || null,
   EMAIL_FROM: process.env.EMAIL_FROM || null,
 
-  // Admin email (auto-promoted to admin role on login)
-  ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'vyomdhip1132003@gmail.com',
+  // Admin email (optional; auto-promoted to admin role on register/login)
+  ADMIN_EMAIL: process.env.ADMIN_EMAIL
+    ? process.env.ADMIN_EMAIL.trim().toLowerCase()
+    : null,
 };
 
 // Validate required variables
