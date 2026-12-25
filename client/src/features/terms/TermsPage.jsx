@@ -4,7 +4,7 @@ import useThemeStore from '../../store/themeStore';
 import useAuthStore from '../../store/authStore';
 import './TermsPage.css';
 
-const EFFECTIVE_DATE = 'October 27, 2026';
+const EFFECTIVE_DATE = 'December 25, 2026';
 
 /* ── Table of Contents data ── */
 const tocItems = [
@@ -202,7 +202,7 @@ const TermsPage = () => {
           <p>SubTrackr provides the following notification features:</p>
           <ul>
             <li><strong>In-app notifications</strong> — automated alerts generated for upcoming payment dates (within 3 days), trial period expirations, budget threshold warnings (when monthly spending exceeds your preset budget), overdue payments, and inactive subscription reminders (subscriptions unvisited for 30+ days).</li>
-            <li><strong>Email renewal reminders</strong> — transactional reminder emails sent when a subscription payment is due within 3 days. Email dispatch is executed via third-party transactional email providers (such as Brevo, SendGrid, or Resend) and requires active server-side scheduling and a valid, deliverable email address.</li>
+            <li><strong>Email renewal reminders</strong> — transactional reminder emails sent when a subscription payment is due within 3 days. Email dispatch is executed via Brevo and requires active server-side scheduling and a valid, deliverable email address.</li>
           </ul>
           <p>
             All notifications and reminders are provided strictly on a <strong>best-effort basis</strong>. Delivery may be delayed or prevented by external factors including network latency, spam filters, email service availability, or server maintenance. You must not rely solely on SubTrackr notifications to prevent unwanted renewals or manage payment deadlines.
@@ -217,7 +217,7 @@ const TermsPage = () => {
           <p>To deliver core functionality, SubTrackr utilizes trusted third-party service providers and cloud infrastructure:</p>
           <ul>
             <li><strong>MongoDB Atlas</strong> (MongoDB, Inc.) — managed cloud database infrastructure for secure data persistence and backups.</li>
-            <li><strong>Transactional Email Infrastructure</strong> (Brevo SAS, Twilio SendGrid, or Resend Inc.) — delivery of automated subscription renewal reminder emails.</li>
+            <li><strong>Transactional Email Infrastructure</strong> (Brevo SAS) — delivery of automated subscription renewal reminder emails.</li>
             <li><strong>Web Hosting & CDN Providers</strong> — for serving frontend application assets and REST API endpoints.</li>
           </ul>
           <p>
