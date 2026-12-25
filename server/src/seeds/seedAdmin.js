@@ -16,9 +16,15 @@ dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
 const User = require('../models/User');
 
-const ADMIN_EMAIL = 'vyomdhip1132003@gmail.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 
 async function seedAdmin() {
+  if (!ADMIN_EMAIL) {
+    console.error('❌ Missing required environment variable: ADMIN_EMAIL');
+    console.error('   Please set ADMIN_EMAIL in your root .env file.');
+    process.exit(1);
+  }
+
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('✅ Connected to MongoDB');
