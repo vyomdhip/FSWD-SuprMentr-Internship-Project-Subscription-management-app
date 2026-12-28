@@ -12,10 +12,14 @@ const listCategories = async (userId) => {
 
 /* this is to Create a custom category for a user*/
 const createCategory = async (userId, data) => {
-  const category = await Category.create({
-    ...data,
+  const payload = {
+    name: data.name,
     userId,
-  });
+  };
+  if (data.color !== undefined) payload.color = data.color;
+  if (data.icon !== undefined) payload.icon = data.icon;
+
+  const category = await Category.create(payload);
   return category;
 };
 
