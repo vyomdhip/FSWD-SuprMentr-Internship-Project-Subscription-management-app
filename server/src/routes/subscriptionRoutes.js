@@ -4,15 +4,25 @@ const subscriptionController = require('../controllers/subscriptionController');
 const authMiddleware = require('../middlewares/authMiddleware');
 const { maintenanceMiddleware } = require('../middlewares/maintenanceMiddleware');
 const validate = require('../middlewares/validate');
-const { createSubscriptionSchema, updateSubscriptionSchema } = require('../validators/subscriptionSchemas');
+const { idParamSchema } = require('../validators/commonSchemas');
+const {
+  createSubscriptionSchema,
+  updateSubscriptionSchema,
+  listSubscriptionsQuerySchema,
+} = require('../validators/subscriptionSchemas');
 
 // All routes require authentication + maintenance check
 router.use(authMiddleware, maintenanceMiddleware);
 
-router.get('/', subscriptionController.list);
-router.get('/:id', subscriptionController.get);
+router.get('/', validate(listSubscriptionsQuerySchema, 'query'), subscriptionController.list);
+router.get('/:id', validate(idParamSchema, 'params'), subscriptionController.get);
 router.post('/', validate(createSubscriptionSchema), subscriptionController.create);
-router.put('/:id', validate(updateSubscriptionSchema), subscriptionController.update);
-router.delete('/:id', subscriptionController.remove);
+router.put(
+  '/:id',
+  validate(idParamSchema, 'params'),
+  validate(updateSubscriptionSchema),
+  subscriptionController.update
+);
+router.delete('/:id', validate(idParamSchema, 'params'), subscriptionController.remove);
 
 module.exports = router;
