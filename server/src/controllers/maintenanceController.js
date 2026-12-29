@@ -50,13 +50,6 @@ const toggleMaintenance = async (req, res, next) => {
   try {
     const { isEnabled, message } = req.body;
 
-    if (typeof isEnabled !== 'boolean') {
-      return res.status(400).json({
-        success: false,
-        message: 'isEnabled must be a boolean',
-      });
-    }
-
     const doc = await MaintenanceMode.toggle(isEnabled, message, req.userEmail);
 
     // Invalidate the middleware cache so the change takes effect immediately
