@@ -10,6 +10,14 @@ if (env.BREVO_API_KEY) {
   console.log('📧 Email service not configured (BREVO_API_KEY missing). Email reminders disabled.');
 }
 
+const escapeHtml = (value) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 /**
  * Send a renewal reminder email
  * @param {string} to - Recipient email address
@@ -33,6 +41,12 @@ const sendRenewalReminder = async (to, { appName, plan, renewalDate, cost }) => 
     currency: 'INR',
     minimumFractionDigits: 0,
   }).format(cost);
+
+  const safeAppName = escapeHtml(appName);
+  const safePlan = escapeHtml(plan);
+  const safeDate = escapeHtml(formattedDate);
+  const safeCost = escapeHtml(formattedCost);
+  const safeSubjectAppName = String(appName ?? '').replace(/[\r\n]+/g, ' ').trim();
 
   const html = `
     <!DOCTYPE html>
@@ -65,19 +79,19 @@ const sendRenewalReminder = async (to, { appName, plan, renewalDate, cost }) => 
                         <table width="100%" cellpadding="0" cellspacing="0">
                           <tr>
                             <td style="padding:8px 0;color:#A8A8C0;font-size:13px;">App</td>
-                            <td style="padding:8px 0;color:#F0F0F8;font-size:14px;font-weight:600;text-align:right;">${appName}</td>
+                            <td style="padding:8px 0;color:#F0F0F8;font-size:14px;font-weight:600;text-align:right;">${safeAppName}</td>
                           </tr>
                           <tr>
                             <td style="padding:8px 0;color:#A8A8C0;font-size:13px;border-top:1px solid rgba(255,255,255,0.05);">Plan</td>
-                            <td style="padding:8px 0;color:#F0F0F8;font-size:14px;font-weight:500;text-align:right;border-top:1px solid rgba(255,255,255,0.05);">${plan}</td>
+                            <td style="padding:8px 0;color:#F0F0F8;font-size:14px;font-weight:500;text-align:right;border-top:1px solid rgba(255,255,255,0.05);">${safePlan}</td>
                           </tr>
                           <tr>
                             <td style="padding:8px 0;color:#A8A8C0;font-size:13px;border-top:1px solid rgba(255,255,255,0.05);">Renewal Date</td>
-                            <td style="padding:8px 0;color:#F59E0B;font-size:14px;font-weight:600;text-align:right;border-top:1px solid rgba(255,255,255,0.05);">${formattedDate}</td>
+                            <td style="padding:8px 0;color:#F59E0B;font-size:14px;font-weight:600;text-align:right;border-top:1px solid rgba(255,255,255,0.05);">${safeDate}</td>
                           </tr>
                           <tr>
                             <td style="padding:8px 0;color:#A8A8C0;font-size:13px;border-top:1px solid rgba(255,255,255,0.05);">Amount</td>
-                            <td style="padding:8px 0;color:#10B981;font-size:18px;font-weight:700;text-align:right;border-top:1px solid rgba(255,255,255,0.05);">${formattedCost}</td>
+                            <td style="padding:8px 0;color:#10B981;font-size:18px;font-weight:700;text-align:right;border-top:1px solid rgba(255,255,255,0.05);">${safeCost}</td>
                           </tr>
                         </table>
                       </td>
@@ -99,7 +113,7 @@ const sendRenewalReminder = async (to, { appName, plan, renewalDate, cost }) => 
   `;
 
   try {
-    const subject = `🔔 ${appName} renewal in 3 days — ${formattedCost}`;
+    const subject = `🔔 ${safeSubjectAppName} renewal in 3 days — ${formattedCost}`;
 
     let senderEmail = 'substrackr@gmail.com';
     let senderName = 'SubTrackr';
