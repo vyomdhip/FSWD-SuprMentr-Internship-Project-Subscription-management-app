@@ -217,7 +217,13 @@ const DashboardPage = () => {
                     <div className="dash-sub-card glass-card" key={sub._id} style={{ '--card-accent': appData?.color || 'var(--primary)' }}>
                       <div className="dash-sub-card-top">
                         {appData && (
-                          <div className="dash-sub-card-logo" dangerouslySetInnerHTML={{ __html: appData.logo }} />
+                          <div className="dash-sub-card-logo">
+                            <img
+                              src={appData.logo}
+                              alt={appData.name}
+                              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                            />
+                          </div>
                         )}
                         <div className="dash-sub-card-info">
                           <h4 className="dash-sub-card-name">{sub.name}</h4>
