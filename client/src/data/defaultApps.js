@@ -16,7 +16,7 @@ export const DEFAULT_APPS = [
     id: 'netflix',
     name: 'Netflix',
     color: '#e01d26ff',
-    logo: `<img src="${netflixLogo}" alt="Netflix" style="width:100%;height:100%;object-fit:contain" />`,
+    logo: netflixLogo,
     plans: [
       { name: 'Basic', price: 199, billingCycle: 'monthly', customCycleDays: null },
       { name: 'Standard', price: 499, billingCycle: 'monthly', customCycleDays: null },
@@ -27,7 +27,7 @@ export const DEFAULT_APPS = [
     id: 'spotify',
     name: 'Spotify',
     color: '#1DB954',
-    logo: `<img src="${spotifyLogo}" alt="Spotify" style="width:100%;height:100%;object-fit:contain" />`,
+    logo: spotifyLogo,
     plans: [
       { name: 'Individual', price: 119, billingCycle: 'monthly', customCycleDays: null },
       { name: 'Family', price: 179, billingCycle: 'monthly', customCycleDays: null },
@@ -37,7 +37,7 @@ export const DEFAULT_APPS = [
     id: 'amazon-prime',
     name: 'Amazon Prime',
     color: '#00A8E1',
-    logo: `<img src="${amazonprimeLogo}" alt="Amazon Prime" style="width:100%;height:100%;object-fit:contain" />`,
+    logo: amazonprimeLogo,
     plans: [
       { name: 'Monthly', price: 299, billingCycle: 'monthly', customCycleDays: null },
       { name: 'Quarterly', price: 599, billingCycle: 'custom', customCycleDays: 90 },
@@ -48,7 +48,7 @@ export const DEFAULT_APPS = [
     id: 'youtube-premium',
     name: 'YouTube Premium',
     color: '#ff0000ff',
-    logo: `<img src="${youtubeLogo}" alt="YouTube Premium" style="width:100%;height:100%;object-fit:contain" />`,
+    logo: youtubeLogo,
     plans: [
       { name: 'Individual', price: 129, billingCycle: 'monthly', customCycleDays: null },
       { name: 'Family', price: 189, billingCycle: 'monthly', customCycleDays: null },
@@ -59,7 +59,7 @@ export const DEFAULT_APPS = [
     id: 'discord-nitro',
     name: 'Discord Nitro',
     color: '#5865F2',
-    logo: `<img src="${discordLogo}" alt="Discord Nitro" style="width:100%;height:100%;object-fit:contain" />`,
+    logo: discordLogo,
     plans: [
       { name: 'Nitro Basic Monthly', price: 99, billingCycle: 'monthly', customCycleDays: null },
       { name: 'Nitro Basic Yearly', price: 999, billingCycle: 'yearly', customCycleDays: null },
