@@ -68,7 +68,13 @@ const DefaultAppCard = ({ app, userSubscriptions, onSubscribe }) => {
       style={{ '--app-color': app.color }}
     >
       {/* Logo */}
-      <div className="default-app-logo" dangerouslySetInnerHTML={{ __html: app.logo }} />
+      <div className="default-app-logo">
+        <img
+          src={app.logo}
+          alt={app.name}
+          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+        />
+      </div>
 
       {/* App Name */}
       <h4 className="default-app-name">{app.name}</h4>
