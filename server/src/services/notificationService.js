@@ -36,18 +36,61 @@ const markAllAsRead = async (userId) => {
   await Notification.updateMany({ userId, isRead: false }, { isRead: true });
 };
 
-/*Create a notification (used by cron jobs)*/
-const createNotification = async (data) => {
-  // Prevent duplicate notifications for the same event
-  const existing = await Notification.findOne({
-    userId: data.userId,
-    subscriptionId: data.subscriptionId,
-    type: data.type,
-    triggerDate: data.triggerDate,
-  });
-  if (existing) return existing;
+/*Normalize triggerDate to start of UTC day for consistent deduplication*/
+function normalizeTriggerDate(value) {
+  const date = value ? new Date(value) : new Date();
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+}
 
-  return Notification.create(data);
+/*Atomically create a notification if one does not already exist for the same key*/
+const createNotificationWithStatus = async (data) => {
+  const triggerDate = normalizeTriggerDate(data.triggerDate);
+  const subscriptionId = data.subscriptionId ?? null;
+  const filter = {
+    userId: data.userId,
+    subscriptionId,
+    type: data.type,
+    triggerDate,
+  };
+
+  try {
+    const result = await Notification.findOneAndUpdate(
+      filter,
+      {
+        $setOnInsert: {
+          userId: data.userId,
+          subscriptionId,
+          title: data.title,
+          message: data.message,
+          type: data.type,
+          triggerDate,
+          isRead: false,
+        },
+      },
+      {
+        upsert: true,
+        new: true,
+        runValidators: true,
+        includeResultMetadata: true,
+      }
+    );
+
+    const created = !result.lastErrorObject?.updatedExisting;
+    return { notification: result.value, created };
+  } catch (error) {
+    // Concurrent upsert hit the unique index — return the winning document
+    if (error.code === 11000) {
+      const existing = await Notification.findOne(filter);
+      return { notification: existing, created: false };
+    }
+    throw error;
+  }
+};
+
+/*Create a notification (used by cron jobs and reminder triggers)*/
+const createNotification = async (data) => {
+  const { notification } = await createNotificationWithStatus(data);
+  return notification;
 };
 
 module.exports = {
@@ -56,4 +99,6 @@ module.exports = {
   markAsRead,
   markAllAsRead,
   createNotification,
+  createNotificationWithStatus,
+  normalizeTriggerDate,
 };
