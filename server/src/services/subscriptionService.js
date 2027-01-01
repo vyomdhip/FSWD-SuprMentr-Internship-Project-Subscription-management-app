@@ -51,8 +51,11 @@ const listSubscriptions = async (userId, filters = {}) => {
   if (filters.categoryId && filters.categoryId !== 'all') {
     query.categoryId = filters.categoryId;
   }
-  if (filters.search) {
-    query.name = { $regex: filters.search, $options: 'i' };
+  if (typeof filters.search === 'string') {
+    const trimmedSearch = filters.search.trim();
+    if (trimmedSearch) {
+      query.name = { $regex: escapeRegex(trimmedSearch), $options: 'i' };
+    }
   }
 
   const subscriptions = await Subscription.find(query)
@@ -135,7 +138,11 @@ const deleteSubscription = async (id, userId) => {
   return subscription;
 };
 
-// ——— Helper ———
+// ——— Helpers ———
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function calculateNextDate(fromDate, cycle, customDays) {
   const date = new Date(fromDate);
   switch (cycle) {
