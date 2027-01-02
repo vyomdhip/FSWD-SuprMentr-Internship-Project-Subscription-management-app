@@ -1,24 +1,115 @@
-const { addDays, isBefore, isAfter, differenceInDays } = require('date-fns');
+const { addDays, isBefore, differenceInDays } = require('date-fns');
 const Subscription = require('../models/Subscription');
-const User = require('../models/User');
+const JobRun = require('../models/JobRun');
 const notificationService = require('../services/notificationService');
 const emailService = require('../services/emailService');
 
+const DAILY_JOB_NAME = 'daily_lifecycle';
+const LOCK_TTL_MS = 10 * 60 * 1000; // 10 minutes — auto-recovers stale locks after crashes
+
+const getUtcDateKey = (date = new Date()) => date.toISOString().slice(0, 10);
+
+const acquireJobLock = async (jobName, runKey) => {
+  const now = new Date();
+  const lockedUntil = new Date(now.getTime() + LOCK_TTL_MS);
+
+  try {
+    await JobRun.findOneAndUpdate(
+      {
+        jobName,
+        lastCompletedKey: { $ne: runKey },
+        $or: [
+          { status: { $ne: 'running' } },
+          { lockedUntil: { $lt: now } },
+        ],
+      },
+      {
+        $set: {
+          status: 'running',
+          activeRunKey: runKey,
+          lockedUntil,
+          startedAt: now,
+          lastError: null,
+        },
+        $setOnInsert: {
+          jobName,
+        },
+      },
+      {
+        upsert: true,
+        new: true,
+      }
+    );
+
+    return { acquired: true, reason: null, completedAt: null };
+  } catch (error) {
+    if (error.code === 11000) {
+      const existing = await JobRun.findOne({ jobName }).lean();
+      if (existing?.lastCompletedKey === runKey && existing.status !== 'running') {
+        return { acquired: false, reason: 'already_completed', completedAt: existing.completedAt };
+      }
+      return { acquired: false, reason: 'already_running', completedAt: null };
+    }
+    throw error;
+  }
+};
+
+const releaseJobLock = async (jobName, runKey, error = null) => {
+  const update = error
+    ? {
+        status: 'failed',
+        activeRunKey: null,
+        lockedUntil: null,
+        completedAt: new Date(),
+        lastError: String(error.message || error).slice(0, 500),
+      }
+    : {
+        status: 'completed',
+        activeRunKey: null,
+        lastCompletedKey: runKey,
+        lockedUntil: null,
+        completedAt: new Date(),
+        lastError: null,
+      };
+
+  // Only release the lock if this run still owns it
+  await JobRun.findOneAndUpdate({ jobName, activeRunKey: runKey }, { $set: update });
+};
+
 /**
- * Run all daily lifecycle & notification jobs.
+ * Run all daily lifecycle & notification jobs with MongoDB-backed locking and idempotency.
  * Designed to be called by an external cron service via HTTP endpoint.
  */
-const runAllDailyJobs = async () => {
-  console.log('⏰ Running daily lifecycle & notification jobs...');
+const runAllDailyJobs = async ({ runKey = getUtcDateKey() } = {}) => {
+  const lock = await acquireJobLock(DAILY_JOB_NAME, runKey);
+  if (!lock.acquired) {
+    console.log(`⏭️ Skipping daily jobs (${lock.reason}) for runKey=${runKey}`);
+    return {
+      executed: false,
+      skipped: true,
+      reason: lock.reason,
+      runKey,
+      completedAt: lock.completedAt,
+    };
+  }
+
+  console.log(`⏰ Running daily lifecycle & notification jobs (runKey=${runKey})...`);
+  let jobError = null;
   try {
     await runUpcomingPaymentAlerts();
     await runTrialEndingAlerts();
     await runUnusedSubscriptionAlerts();
     await runLifecycleTransitions();
     console.log('✅ Daily jobs completed');
+    return { executed: true, skipped: false, reason: null, runKey };
   } catch (error) {
+    jobError = error;
     console.error('❌ Daily jobs error:', error.message);
     throw error; // Re-throw so the HTTP route can return a 500
+  } finally {
+    await releaseJobLock(DAILY_JOB_NAME, runKey, jobError).catch((err) => {
+      console.error('❌ Failed to release daily job lock:', err.message);
+    });
   }
 };
 
@@ -36,7 +127,7 @@ const runUpcomingPaymentAlerts = async () => {
 
   for (const sub of subs) {
     const daysUntil = differenceInDays(new Date(sub.nextPaymentDate), now);
-    await notificationService.createNotification({
+    const { created } = await notificationService.createNotificationWithStatus({
       userId: sub.userId._id,
       subscriptionId: sub._id,
       title: `Payment due${daysUntil === 0 ? ' today' : ` in ${daysUntil} day${daysUntil > 1 ? 's' : ''}`}`,
@@ -45,8 +136,8 @@ const runUpcomingPaymentAlerts = async () => {
       triggerDate: new Date(sub.nextPaymentDate),
     });
 
-    // Send email reminder
-    if (sub.userId.email) {
+    // Send email reminder only when this alert is newly created (prevents duplicate emails on retry)
+    if (created && sub.userId.email) {
       await emailService.sendRenewalReminder(sub.userId.email, {
         appName: sub.name,
         plan: sub.billingCycle,
@@ -93,6 +184,8 @@ const runUnusedSubscriptionAlerts = async () => {
     lastInteractedAt: { $lt: thirtyDaysAgo },
   }).populate('userId', '_id');
 
+  const triggerDate = notificationService.normalizeTriggerDate(new Date());
+
   for (const sub of subs) {
     const daysSince = differenceInDays(new Date(), new Date(sub.lastInteractedAt));
     await notificationService.createNotification({
@@ -101,7 +194,7 @@ const runUnusedSubscriptionAlerts = async () => {
       title: 'Unused subscription detected',
       message: `${sub.name} hasn't been interacted with in ${daysSince} days. Consider cancelling?`,
       type: 'unused_sub',
-      triggerDate: new Date(),
+      triggerDate,
     });
   }
 };
@@ -132,8 +225,11 @@ const runLifecycleTransitions = async () => {
       else if (sub.billingCycle === 'yearly') next = addDays(next, 365);
       else next = addDays(next, sub.customCycleDays || 30);
     }
-    sub.nextPaymentDate = next;
-    await sub.save();
+    // Conditional update avoids overwriting concurrent user edits to nextPaymentDate
+    await Subscription.updateOne(
+      { _id: sub._id, status: 'active', nextPaymentDate: sub.nextPaymentDate },
+      { $set: { nextPaymentDate: next } }
+    );
   }
 };
 
