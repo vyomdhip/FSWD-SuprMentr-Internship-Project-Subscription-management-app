@@ -41,8 +41,11 @@ const notificationSchema = new mongoose.Schema(
   }
 );
 
-// Indexes for fast notification queries
+// Indexes for fast notification queries and atomic duplicate prevention
 notificationSchema.index({ userId: 1, isRead: 1, createdAt: -1 });
-notificationSchema.index({ userId: 1, subscriptionId: 1, type: 1, triggerDate: 1 }); // Duplicate prevention
+notificationSchema.index(
+  { userId: 1, subscriptionId: 1, type: 1, triggerDate: 1 },
+  { unique: true }
+);
 
 module.exports = mongoose.model('Notification', notificationSchema);
