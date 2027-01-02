@@ -13,8 +13,8 @@ const sendImmediateReminderIfDue = async (subscription, userId) => {
     const daysUntil = differenceInDays(nextPayment, now);
 
     if (daysUntil >= 0 && daysUntil <= 3) {
-      // Create in-app notification
-      await notificationService.createNotification({
+      // Atomically create in-app notification; send email only if newly created
+      const { created } = await notificationService.createNotificationWithStatus({
         userId,
         subscriptionId: subscription._id,
         title: `Payment due${daysUntil === 0 ? ' today' : ` in ${daysUntil} day${daysUntil > 1 ? 's' : ''}`}`,
@@ -23,16 +23,17 @@ const sendImmediateReminderIfDue = async (subscription, userId) => {
         triggerDate: nextPayment,
       });
 
-      // Send email reminder
-      const user = await User.findById(userId).select('email').lean();
-      if (user?.email) {
-        await emailService.sendRenewalReminder(user.email, {
-          appName: subscription.name,
-          plan: subscription.billingCycle,
-          renewalDate: subscription.nextPaymentDate,
-          cost: subscription.cost,
-        });
-        console.log(`📧 Immediate reminder sent to ${user.email} for ${subscription.name}`);
+      if (created) {
+        const user = await User.findById(userId).select('email').lean();
+        if (user?.email) {
+          await emailService.sendRenewalReminder(user.email, {
+            appName: subscription.name,
+            plan: subscription.billingCycle,
+            renewalDate: subscription.nextPaymentDate,
+            cost: subscription.cost,
+          });
+          console.log(`📧 Immediate reminder sent to ${user.email} for ${subscription.name}`);
+        }
       }
     }
   } catch (err) {
